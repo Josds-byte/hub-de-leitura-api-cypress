@@ -99,21 +99,6 @@ describe('POST - Teste de API - Gestão de Usuários', () => {
 });
 
 describe('PUT - Teste de API - Gestão de Usuários', () => {
-    it('Deve atualizar um usuário com sucesso', () => {
-        cy.api({
-            method: 'PUT',
-            url: 'users/10',
-            headers: { 'Authorization': token },
-            body: {
-                name: "Fabio Araujo Alterado",
-                email: "fabio.novo.alterado@email.com",
-                password: "novaSenha123alterada"
-            }
-        }).should(response => {
-            expect(response.status).to.equal(200)
-            expect(response.body.message).to.equal('Usuário atualizado com sucesso.')
-        })
-    });
 
     it('Deve atualizar um usuário com sucesso - De forma dinâmica', () => {
         let email = `fabio${Date.now()}@email.com`
